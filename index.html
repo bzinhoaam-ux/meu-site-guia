@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guia Definitivo: HTML e CSS do Zero</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #0a0a0a;
+            color: #e0e0e0;
+            line-height: 1.6;
+        }
+
+        header {
+            background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+            color: white;
+            padding: 3rem 2rem;
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        /* Navegação lateral */
+        .content-wrapper {
+            display: flex;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .sidebar {
+            flex: 1;
+            min-width: 250px;
+            background: #1a1a2e;
+            border-radius: 20px;
+            padding: 1.5rem;
+            position: sticky;
+            top: 20px;
+            height: fit-content;
+        }
+
+        .sidebar h3 {
+            color: #e67e22;
+            margin-bottom: 1rem;
+        }
+
+        .sidebar ul {
+            list-style: none;
+        }
+
+        .sidebar li {
+            margin: 0.8rem 0;
+        }
+
+        .sidebar a {
+            color: #ccc;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .sidebar a:hover {
+            color: #e67e22;
+        }
+
+        .main-content {
+            flex: 3;
+            min-width: 300px;
+        }
+
+        .card {
+            background: #1a1a2e;
+            border-radius: 20px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            border-left: 5px solid #e67e22;
+        }
+
+        .card h2 {
+            color: #e67e22;
+            margin-bottom: 1rem;
+        }
+
+        .card h3 {
+            color: #00d4ff;
+            margin: 1.5rem 0 0.5rem;
+        }
+
+        .code-block {
+            background: #0a0a1a;
+            border-radius: 10px;
+            padding: 1rem;
+            overflow-x: auto;
+            margin: 1rem 0;
+            border: 1px solid #333;
+        }
+
+        .code-block pre {
+            font-family: 'Courier New', monospace;
+            font-size: 0.85rem;
+            color: #00ff9d;
+        }
+
+        .example-box {
+            background: #0f0c29;
+            border-radius: 10px;
+            padding: 1rem;
+            margin: 1rem 0;
+            border-left: 3px solid #e67e22;
+        }
+
+        .tag-badge {
+            display: inline-block;
+            background: #e67e22;
+            color: #0a0a0a;
+            padding: 0.2rem 0.6rem;
+            border-radius: 15px;
+            font-size: 0.7rem;
+            font-weight: bold;
+            margin-left: 0.5rem;
+        }
+
+        footer {
+            background: #0f0c29;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 2rem;
+        }
+
+        @media (max-width: 768px) {
+            .content-wrapper {
+                flex-direction: column;
+            }
+            .sidebar {
+                position: static;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>📖 Guia Definitivo: HTML e CSS</h1>
+        <p>Tudo que você precisa saber para criar sites do zero — códigos, exemplos e ideias</p>
+    </header>
+
+    <div class="container">
+        <div class="content-wrapper">
+            <!-- Barra lateral - navegação -->
+            <div class="sidebar">
+                <h3>📚 Conteúdo</h3>
+                <ul>
+                    <li><a href="#introducao">1. Introdução ao HTML</a></li>
+                    <li><a href="#estrutura">2. Estrutura Básica</a></li>
+                    <li><a href="#tags">3. Tags Essenciais</a></li>
+                    <li><a href="#listas-tabelas">4. Listas e Tabelas</a></li>
+                    <li><a href="#formularios">5. Formulários</a></li>
+                    <li><a href="#css-basico">6. CSS Básico</a></li>
+                    <li><a href="#css-avancado">7. CSS Avançado</a></li>
+                    <li><a href="#projetos">8. Ideias de Projetos</a></li>
+                    <li><a href="#exemplos">9. Exemplos Completos</a></li>
+                </ul>
+            </div>
+
+            <!-- Conteúdo principal -->
+            <div class="main-content">
+
+                <!-- Introdução -->
+                <div class="card" id="introducao">
+                    <h2>📌 O que é HTML?</h2>
+                    <p><strong>HTML (HyperText Markup Language)</strong> é a linguagem de marcação que usamos para estruturar o conteúdo de uma página web. Todo site que você visita tem um arquivo HTML por trás.</p>
+                    <p>HTML funciona com <strong>tags</strong> (etiquetas) que dizem ao navegador como mostrar o conteúdo: títulos, parágrafos, imagens, links, etc.</p>
+                    
+                    <h3>O que é CSS?</h3>
+                    <p><strong>CSS (Cascading Style Sheets)</strong> é a linguagem de estilo que usamos para deixar o site bonito: cores, fontes, tamanhos, posicionamento, animações.</p>
+                    
+                    <div class="example-box">
+                        <strong>💡 Analogia:</strong> HTML é o esqueleto (a estrutura), CSS é a pele e as roupas (a aparência).
+                    </div>
+                </div>
+
+                <!-- Estrutura básica -->
+                <div class="card" id="estrutura">
+                    <h2>🏗️ Estrutura básica de um HTML</h2>
+                    <p>Todo documento HTML começa com <code>&lt;!DOCTYPE html&gt;</code> e tem essa estrutura:</p>
+                    <div class="code-block">
+                        <pre>&lt;!DOCTYPE html&gt;
+&lt;html lang="pt-br"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;Título da página&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;h1&gt;Meu primeiro site&lt;/h1&gt;
+    &lt;p&gt;Olá, mundo!&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+                    </div>
+
+                    <h3>Explicação de cada parte:</h3>
+                    <ul>
+                        <li><code>&lt;!DOCTYPE html&gt;</code> - Diz ao navegador que é um HTML5</li>
+                        <li><code>&lt;html&gt;</code> - Tudo que está dentro é código HTML</li>
+                        <li><code>&lt;head&gt;</code> - Configurações da página (título, estilo, etc.)</li>
+                        <li><code>&lt;meta charset="UTF-8"&gt;</code> - Permite acentos e caracteres especiais</li>
+                        <li><code>&lt;title&gt;</code> - Título que aparece na aba do navegador</li>
+                        <li><code>&lt;body&gt;</code> - Tudo que aparece na tela do site</li>
+                    </ul>
+                </div>
+
+                <!-- Tags essenciais -->
+                <div class="card" id="tags">
+                    <h2>🏷️ Tags essenciais do HTML</h2>
+                    
+                    <h3>Títulos e textos</h3>
+                    <div class="code-block">
+                        <pre>&lt;h1&gt;Título principal&lt;/h1&gt;
+&lt;h2&gt;Subtítulo&lt;/h2&gt;
+&lt;h3&gt;Título nível 3&lt;/h3&gt;
+&lt;h4&gt;Título nível 4&lt;/h4&gt;
+&lt;h5&gt;Título nível 5&lt;/h5&gt;
+&lt;h6&gt;Título nível 6&lt;/h6&gt;
+
+&lt;p&gt;Parágrafo de texto.&lt;/p&gt;
+
+&lt;strong&gt;Texto em negrito&lt;/strong&gt;
+&lt;em&gt;Texto em itálico&lt;/em&gt;
+&lt;br&gt; &lt;!-- Quebra de linha --&gt;
+&lt;hr&gt; &lt;!-- Linha horizontal --&gt;</pre>
+                    </div>
+
+                    <h3>Links e imagens</h3>
+                    <div class="code-block">
+                        <pre>&lt;!-- Link para outro site --&gt;
+&lt;a href="https://www.google.com" target="_blank"&gt;Ir para o Google&lt;/a&gt;
+
+&lt;!-- Link dentro do mesmo site --&gt;
+&lt;a href="sobre.html"&gt;Sobre nós&lt;/a&gt;
+
+&lt;!-- Imagem --&gt;
+&lt;img src="foto.jpg" alt="Descrição da imagem" width="300"&gt;</pre>
+                    </div>
+
+                    <h3>Botões</h3>
+                    <div class="code-block">
+                        <pre>&lt;button&gt;Clique aqui&lt;/button&gt;</pre>
+                    </div>
+                </div>
+
+                <!-- Listas e tabelas -->
+                <div class="card" id="listas-tabelas">
+                    <h2>📋 Listas e Tabelas</h2>
+                    
+                    <h3>Lista não ordenada (com bolinhas)</h3>
+                    <div class="code-block">
+                        <pre>&lt;ul&gt;
+    &lt;li&gt;Item 1&lt;/li&gt;
+    &lt;li&gt;Item 2&lt;/li&gt;
+    &lt;li&gt;Item 3&lt;/li&gt;
+&lt;/ul&gt;</pre>
+                    </div>
+
+                    <h3>Lista ordenada (com números)</h3>
+                    <div class="code-block">
+                        <pre>&lt;ol&gt;
+    &lt;li&gt;Primeiro passo&lt;/li&gt;
+    &lt;li&gt;Segundo passo&lt;/li&gt;
+    &lt;li&gt;Terceiro passo&lt;/li&gt;
+&lt;/ol&gt;</pre>
+                    </div>
+
+                    <h3>Tabela</h3>
+                    <div class="code-block">
+                        <pre>&lt;table&gt;
+    &lt;thead&gt;
+        <tr><th>Nome</th><th>Idade</th></tr>
+    &lt;/thead&gt;
+    &lt;tbody&gt;
+        <tr><td>João</td><td>25</td></tr>
+        <tr><td>Maria</td><td>30</td></tr>
+    &lt;/tbody&gt;
+&lt;/table&gt;</pre>
+                    </div>
+                </div>
+
+                <!-- Formulários -->
+                <div class="card" id="formularios">
+                    <h2>📝 Formulários (contato, login, cadastro)</h2>
+                    <div class="code-block">
+                        <pre>&lt;form action="#" method="post"&gt;
+    &lt;label for="nome"&gt;Nome completo:&lt;/label&gt;
+    &lt;input type="text" id="nome" name="nome" placeholder="Digite seu nome" required&gt;
+    
+    &lt;label for="email"&gt;E-mail:&lt;/label&gt;
+    &lt;input type="email" id="email" name="email" placeholder="seuemail@exemplo.com" required&gt;
+    
+    &lt;label for="senha"&gt;Senha:&lt;/label&gt;
+    &lt;input type="password" id="senha" name="senha"&gt;
+    
+    &lt;label for="mensagem"&gt;Mensagem:&lt;/label&gt;
+    &lt;textarea id="mensagem" rows="5" placeholder="Digite sua mensagem..."&gt;&lt;/textarea&gt;
+    
+    &lt;button type="submit"&gt;Enviar&lt;/button&gt;
+&lt;/form&gt;</pre>
+                    </div>
+                    <div class="example-box">
+                        <strong>📌 Tipos de input:</strong> text, email, password, number, date, checkbox, radio, file, submit
+                    </div>
+                </div>
+
+                <!-- CSS Básico -->
+                <div class="card" id="css-basico">
+                    <h2>🎨 CSS Básico - Como estilizar</h2>
+                    
+                    <h3>Formas de usar CSS:</h3>
+                    <ul>
+                        <li><strong>Inline:</strong> dentro da tag <code>&lt;h1 style="color:red"&gt;</code></li>
+                        <li><strong>Interno:</strong> dentro da tag <code>&lt;style&gt;</code> no head</li>
+                        <li><strong>Externo:</strong> arquivo <code>style.css</code> separado (recomendado)</li>
+                    </ul>
+
+                    <h3>Propriedades CSS que você mais vai usar:</h3>
+                    <div class="code-block">
+                        <pre>/* Cores e fontes */
+color: blue;           /* cor do texto */
+background-color: #f0f0f0;  /* cor de fundo */
+font-family: Arial;    /* tipo da fonte */
+font-size: 16px;       /* tamanho da fonte */
+font-weight: bold;     /* negrito */
+text-align: center;    /* alinhamento */
+
+/* Espaçamento */
+margin: 10px;          /* margem externa */
+padding: 15px;         /* espaçamento interno */
+
+/* Bordas */
+border: 1px solid black;
+border-radius: 10px;   /* cantos arredondados */
+
+/* Tamanho e posição */
+width: 300px;
+height: auto;
+display: flex;         /* layout flexível */
+</pre>
+                    </div>
+                </div>
+
+                <!-- CSS Avançado -->
+                <div class="card" id="css-avancado">
+                    <h2>⚡ CSS Avançado - Deixando o site profissional</h2>
+                    
+                    <h3>Flexbox (layout responsivo)</h3>
+                    <div class="code-block">
+                        <pre>.container {
+    display: flex;
+    justify-content: center;  /* alinha horizontal */
+    align-items: center;      /* alinha vertical */
+    gap: 20px;                /* espaço entre itens */
+    flex-wrap: wrap;          /* quebra linha em telas pequenas */
+}</pre>
+                    </div>
+
+                    <h3>Grid (layout em grade)</h3>
+                    <div class="code-block">
+                        <pre>.grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr); /* 3 colunas iguais */
+    gap: 20px;
+}</pre>
+                    </div>
+
+                    <h3>Responsividade (media query)</h3>
+                    <div class="code-block">
+                        <pre>/* Para celulares */
+@media (max-width: 768px) {
+    .grid {
+        grid-template-columns: 1fr; /* 1 coluna no celular */
+    }
+    h1 {
+        font-size: 24px;
+    }
+}</pre>
+                    </div>
+
+                    <h3>Hover (efeito ao passar o mouse)</h3>
+                    <div class="code-block">
+                        <pre>button:hover {
+    background-color: orange;
+    transform: scale(1.05);
+}</pre>
+                    </div>
+                </div>
+
+                <!-- Projetos para praticar -->
+                <div class="card" id="projetos">
+                    <h2>💡 Ideias de projetos para praticar</h2>
+                    
+                    <h3>Iniciante:</h3>
+                    <ul>
+                        <li>📄 Currículo online (sua foto, informações, experiências)</li>
+                        <li>📝 Página de receitas (ingredientes, modo de preparo)</li>
+                        <li>🔗 Página de links (tipo "Linktree")</li>
+                        <li>📸 Portfólio com imagens</li>
+                    </ul>
+
+                    <h3>Intermediário:</h3>
+                    <ul>
+                        <li>📧 Página de contato com formulário</li>
+                        <li>🛒 Cardápio de restaurante</li>
+                        <li>📰 Blog simples (títulos, resumos, imagens)</li>
+                        <li>🎨 Galeria de fotos com grid</li>
+                    </ul>
+
+                    <h3>Avançado:</h3>
+                    <ul>
+                        <li>🏠 Site completo de uma empresa (home, sobre, serviços, contato)</li>
+                        <li>🛍️ Loja virtual básica (produtos em grid)</li>
+                        <li>📱 Site 100% responsivo (celular, tablet, desktop)</li>
+                    </ul>
+                </div>
+
+                <!-- Exemplos completos -->
+                <div class="card" id="exemplos">
+                    <h2>🎯 Exemplos práticos completos</h2>
+                    
+                    <h3>Exemplo 1: Cartão de visita digital</h3>
+                    <div class="code-block">
+                        <pre>&lt;div style="background: #2a5298; color: white; padding: 30px; border-radius: 20px; text-align: center; width: 300px;"&gt;
+    &lt;h2&gt;João Silva&lt;/h2&gt;
+    &lt;p&gt;Desenvolvedor Web&lt;/p&gt;
+    &lt;p&gt;📧 joao@email.com&lt;/p&gt;
+    &lt;p&gt;📱 (11) 99999-9999&lt;/p&gt;
+&lt;/div&gt;</pre>
+                    </div>
+
+                    <h3>Exemplo 2: Botão estilizado</h3>
+                    <div class="code-block">
+                        <pre>&lt;style&gt;
+.btn {
+    background: #e67e22;
+    color: white;
+    padding: 12px 24px;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    font-size: 16px;
+}
+.btn:hover {
+    background: #d35400;
+    transform: scale(1.05);
+}
+&lt;/style&gt;
+&lt;button class="btn"&gt;Clique aqui&lt;/button&gt;</pre>
+                    </div>
+
+                    <h3>Exemplo 3: Card de produto</h3>
+                    <div class="code-block">
+                        <pre>&lt;style&gt;
+.card {
+    background: white;
+    border-radius: 15px;
+    padding: 15px;
+    width: 250px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    text-align: center;
+}
+.card img {
+    width: 100%;
+    border-radius: 10px;
+}
+&lt;/style&gt;
+
+&lt;div class="card"&gt;
+    &lt;img src="produto.jpg" alt="Produto"&gt;
+    &lt;h3&gt;Camiseta&lt;/h3&gt;
+    &lt;p&gt;R$ 49,90&lt;/p&gt;
+    &lt;button&gt;Comprar&lt;/button&gt;
+&lt;/div&gt;</pre>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>📚 Guia Completo de HTML e CSS - Do zero ao primeiro site</p>
+        <p>Pratique todos os dias, copie os códigos e modifique para aprender!</p>
+    </footer>
+</body>
+</html>
